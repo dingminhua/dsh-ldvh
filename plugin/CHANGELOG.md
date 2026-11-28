@@ -8,6 +8,25 @@ The format follows Keep a Changelog. This changelog records only implemented and
 
 （尚未封存新的发布版本；本节留空占位。）
 
+## [2.0.8-dev.1] — 2026-11-29
+
+开发迭代轮次开启：2.0.8 已封存发布，dev 线进入下一轮。
+
+## [2.0.8] — 2026-11-29
+
+筛选器选中态的可读性与无障碍修复。
+
+### Fixed
+
+- **选中态对比度低于未选中**：`reportFormPalette.ts` 未选中底色由 13% 改为全透明、边框由 45% 降到 22%、文字改走中性 secondary，色相只在选中时出现；选中底色提到 32%、边框实心，另给 `-deep` 深色前景。原实现选中与未选中的底色只差 11 个百分点（13%→24%）且文字同色，实测选中态对比度 **2.46:1** 反而低于未选中的 3.22:1；现五形态浅色实测 **4.75–5.45:1**，越过 4.5:1 门槛。
+- **选中状态仅由颜色承载**：`ReportFormFilter.tsx` 与 `Changelog.tsx` 的筛选器补 `aria-pressed`——原先五个按钮文本完全相同、差别全在颜色，屏幕阅读器读不出哪个被选中（`specs/07 §12` 第 8 条要求状态不能只由颜色承载）。
+- **动作按钮误用选中态样式**：`Diagnostics.tsx` 的「执行清理」是动作按钮却写成 `ldvh-tab-button-active`（那表达「当前选中项」），改为独立的 `.ldvh-action-button-danger`，避免加强选中态后把危险动作误读成选中项；`tailwind.config.js` 注册 `danger` 颜色映射。
+- `index.css` 新增 5 组 `--ldvh-pj-*-deep`（浅色取 700 档）供选中态深前景；`.ldvh-tab-button-active` 加强为实心边框 + 25% 底色 + 600 字重，覆盖其余 8 处共用该类的筛选器。
+
+### Added
+
+- 新增两例机械测试：选中态对比度按 4.5:1 复算、动作按钮不得借用 tab-active，并加反回退断言锁住旧的弱选中态；`changelog-presentation-contract` 随实现同步并新增「未选中走中性文字」断言（契约 395→397）。
+
 ## [2.0.7-dev.1] — 2026-11-28
 
 开发迭代轮次开启：2.0.7 已封存发布，dev 线进入下一轮。
