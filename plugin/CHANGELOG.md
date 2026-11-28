@@ -8,6 +8,22 @@ The format follows Keep a Changelog. This changelog records only implemented and
 
 （尚未封存新的发布版本；本节留空占位。）
 
+## [2.0.9] — 2026-11-29
+
+修复摩擦观察工具在 Codex 侧的 schema 校验失败。
+
+### Fixed
+
+- **侧边聊天卡死、会话无法开始**：`friction-tools.js` 的 `registerFrictionChildSurface` 原以裸 descriptor 注册（`ctx.tools.register(descriptor)`），`parameters` 因此保留扁平的逐属性映射，未归一化为完整 JSON Schema。消费方（Codex app-server）把它当 schema 读取时，名为 `title` 的参数其定义对象撞上 JSON Schema 的 `title` 保留关键字，报 `{"type":"string","description":"…"} is not of type "string"`，会话无法启动。现改为 `defineTool(descriptor)`，`parameters` 归一化为 `type: object` + `properties` 容器，与其余 60 个 LDVH 工具形态一致。
+
+### Added
+
+- `friction-tool-schema-agreement.test.mjs` 形态契约测试：钉住 `parameters` 必须是带 `type: object` 与 `properties` 容器的完整 JSON Schema 根、`title` 参数位于 `properties` 之下、根级不得残留被误当作 schema 关键字的参数名（测试 2681→2682）。
+
+## [2.0.8-dev.1] — 2026-11-29
+
+开发迭代轮次开启：2.0.8 已封存发布，dev 线进入下一轮。
+
 ## [2.0.8] — 2026-11-29
 
 筛选器选中态的可读性与无障碍修复。
