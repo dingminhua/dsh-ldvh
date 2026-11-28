@@ -46,3 +46,32 @@ test("the description names the real allow-lists instead of a frozen prose copy"
     assert.ok(description.includes(field), `description must mention ${field} (it is an accepted name)`);
   }
 });
+
+test("记录观察的工具走 defineTool 归一化，与其余 LDVH 工具同形态（裸 descriptor 会留下扁平映射）", async () => {
+  const { registerFrictionChildSurface } = await import("../lib/friction-tools.js");
+  let captured = null;
+  registerFrictionChildSurface({ tools: { register: (d) => { captured = d; return () => {}; } } }, {
+    isFrictionDiscoveryEnabled: () => true,
+    resolveProjectId: async () => "p",
+    resolveSessionId: () => "s",
+    dshHomePath: (...segs) => segs.join("/"),
+  });
+
+  assert.equal(
+    captured.parameters.type,
+    "object",
+    "parameters 须是完整 JSON Schema 根（type: object）——裸 descriptor 注册会保留扁平参数映射，"
+      + "消费方把它当 schema 读时，名为 title/description 等保留关键字的参数会触发 schema 校验失败",
+  );
+  assert.ok(
+    captured.parameters.properties && typeof captured.parameters.properties === "object",
+    "parameters 须带 properties 容器，参数定义放在其下而不是平铺在根上",
+  );
+
+  const names = Object.keys(captured.parameters.properties);
+  assert.ok(names.includes("title"), "短标题参数名保持 title（形态归一化后不再与 schema 关键字冲突）");
+  assert.ok(
+    !names.some((name) => ["type", "properties", "items", "required"].includes(name)),
+    "根级不得残留被误当作 schema 关键字的参数名",
+  );
+});

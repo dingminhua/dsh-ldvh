@@ -786,7 +786,7 @@ export function registerFrictionChildSurface(ctx, deps) {
     }
   };
 
-  const dispose = ctx.tools.register(descriptor);
+  const dispose = ctx.tools.register(defineTool(descriptor));
   return () => {
     try { dispose(); } catch {   }
   };
