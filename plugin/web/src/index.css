@@ -121,11 +121,15 @@
   }
 
   .ldvh-tab-button-active {
-    @apply border-ldvh-accent/40 bg-ldvh-accent/10 text-ldvh-accent;
+    @apply border-ldvh-accent bg-ldvh-accent/25 font-semibold text-ldvh-accent;
   }
 
   .ldvh-tab-button-idle {
     @apply border-ldvh-border bg-transparent text-ldvh-text-secondary hover:border-ldvh-accent/30 hover:text-ldvh-text-primary;
+  }
+
+  .ldvh-action-button-danger {
+    @apply inline-flex min-w-0 items-center gap-1.5 rounded-md border border-ldvh-danger/60 bg-ldvh-danger/10 px-2 py-1 text-xs font-semibold leading-4 text-ldvh-danger transition-colors hover:bg-ldvh-danger/20 disabled:cursor-not-allowed;
   }
 
   .ldvh-scope-bar {
@@ -419,6 +423,7 @@
   --ldvh-text-primary: 24 24 27;
   --ldvh-text-secondary: 107 114 128;
   --ldvh-accent: 5 150 105;
+  --ldvh-danger: 190 18 60;
   color-scheme: light;
 }
 
@@ -429,6 +434,7 @@
   --ldvh-text-primary: 228 228 231;
   --ldvh-text-secondary: 161 161 170;
   --ldvh-accent: 0 212 170;
+  --ldvh-danger: 251 113 133;
   color-scheme: dark;
 }
 
@@ -443,6 +449,11 @@
   --ldvh-pj-orange: #ea580c;
   --ldvh-pj-teal: #0d9488;
   --ldvh-pj-fuchsia: #c026d3;
+  --ldvh-pj-emerald-deep: #065f46;
+  --ldvh-pj-sky-deep: #075985;
+  --ldvh-pj-violet-deep: #5b21b6;
+  --ldvh-pj-amber-deep: #92400e;
+  --ldvh-pj-rose-deep: #9f1239;
 }
 
 :root.dark {
@@ -456,6 +467,11 @@
   --ldvh-pj-orange: #fb923c;
   --ldvh-pj-teal: #2dd4bf;
   --ldvh-pj-fuchsia: #e879f9;
+  --ldvh-pj-emerald-deep: #34d399;
+  --ldvh-pj-sky-deep: #38bdf8;
+  --ldvh-pj-violet-deep: #a78bfa;
+  --ldvh-pj-amber-deep: #fbbf24;
+  --ldvh-pj-rose-deep: #fb7185;
 }
 
 html,

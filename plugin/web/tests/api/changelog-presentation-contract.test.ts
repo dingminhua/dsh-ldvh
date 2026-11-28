@@ -86,8 +86,10 @@ test('breaking and push-state badges use one presentation in list and detail ide
   assert.match(list, /entry\.isBreaking && \(\s*<CommitBreakingBadge \/>/);
   assert.match(list, /getOptionColor=\{\(value\) => CATEGORY_COLORS\[value\] \|\| CATEGORY_COLORS\.other\}/);
   assert.match(list, /style=\{tintedStyle\}/);
-  assert.match(list, /backgroundColor: active \? `\$\{color\}30` : `\$\{color\}18`/);
-  assert.match(list, /borderColor: active \? `\$\{color\}99` : `\$\{color\}55`/);
+  assert.match(list, /backgroundColor: active \? `color-mix\(in oklab, \$\{color\} 32%, transparent\)` : 'transparent'/);
+  assert.match(list, /borderColor: active \? color : `color-mix\(in oklab, \$\{color\} 22%, transparent\)`/);
+  assert.match(list, /color: active \? color : 'rgb\(var\(--ldvh-text-secondary\)\)'/, '未选中须走中性文字，色相只在选中时出现');
+  assert.match(list, /aria-pressed=\{active\}/, '选中态须同时由 aria-pressed 承载，不能只靠颜色');
   assert.match(list, /getOptionCount && <span className="ldvh-tab-count">\{getOptionCount\(option\)\}<\/span>/);
   assert.match(list, /allCount=\{entries\.length\}/);
   assert.match(list, /style=\{\{ backgroundColor: `\$\{typeColor\}18`, borderColor: `\$\{typeColor\}55`, color: typeColor \}\}/);
