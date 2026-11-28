@@ -14,7 +14,7 @@ interface ReportFormFilterProps {
 }
 
 function getButtonClass(active: boolean): string {
-  return `ldvh-tab-button ${active ? 'ldvh-tab-button-active' : 'ldvh-tab-button-idle'}`;
+  return `ldvh-tab-button ${active ? 'ldvh-tab-button-active' : 'ldvh-tab-button-idle'}${active ? ' font-semibold' : ''}`;
 }
 
 export default function ReportFormFilter({
@@ -39,9 +39,10 @@ export default function ReportFormFilter({
         <button
           key={form}
           type="button"
+          aria-pressed={activeForm === form}
           onClick={() => onChange(form)}
           style={{
-            color: FORM_PALETTE[form].text,
+            color: activeForm === form ? FORM_PALETTE[form].activeText : FORM_PALETTE[form].text,
             backgroundColor: activeForm === form ? FORM_PALETTE[form].activeBg : FORM_PALETTE[form].bg,
             borderColor: activeForm === form ? FORM_PALETTE[form].activeBorder : FORM_PALETTE[form].border,
           }}
@@ -53,6 +54,7 @@ export default function ReportFormFilter({
       ))}
       <button
         type="button"
+        aria-pressed={activeForm === null}
         onClick={() => onChange(null)}
         className={getButtonClass(activeForm === null)}
       >

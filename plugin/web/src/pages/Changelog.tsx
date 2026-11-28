@@ -42,8 +42,9 @@ function CommitFilterGroup({
     <div className="ldvh-tab-list min-w-0">
       <button
         type="button"
+        aria-pressed={activeValue === null}
         onClick={() => onChange(null)}
-        className={`ldvh-tab-button ${activeValue === null ? 'ldvh-tab-button-active' : 'ldvh-tab-button-idle'}`}
+        className={`ldvh-tab-button ${activeValue === null ? 'ldvh-tab-button-active' : 'ldvh-tab-button-idle'}${activeValue === null ? ' font-semibold' : ''}`}
       >
         {allLabel}
         {typeof allCount === 'number' && <span className="ldvh-tab-count">{allCount}</span>}
@@ -53,18 +54,19 @@ function CommitFilterGroup({
         const active = activeValue === option;
         const tintedStyle = color
           ? {
-              backgroundColor: active ? `${color}30` : `${color}18`,
-              borderColor: active ? `${color}99` : `${color}55`,
-              color,
+              backgroundColor: active ? `color-mix(in oklab, ${color} 32%, transparent)` : 'transparent',
+              borderColor: active ? color : `color-mix(in oklab, ${color} 22%, transparent)`,
+              color: active ? color : 'rgb(var(--ldvh-text-secondary))',
             }
           : undefined;
         return (
           <button
             key={option}
             type="button"
+            aria-pressed={active}
             onClick={() => onChange(option)}
             style={tintedStyle}
-            className={`ldvh-tab-button ${active ? 'ldvh-tab-button-active' : 'ldvh-tab-button-idle'}`}
+            className={`ldvh-tab-button ${active ? 'ldvh-tab-button-active' : 'ldvh-tab-button-idle'}${active ? ' font-semibold' : ''}`}
           >
             {getLabel(option)}
             {getOptionCount && <span className="ldvh-tab-count">{getOptionCount(option)}</span>}
@@ -90,8 +92,9 @@ function CommitCountGroup({
         <button
           key={option}
           type="button"
+          aria-pressed={activeValue === option}
           onClick={() => onChange(option)}
-          className={`ldvh-tab-button ${activeValue === option ? 'ldvh-tab-button-active' : 'ldvh-tab-button-idle'}`}
+          className={`ldvh-tab-button ${activeValue === option ? 'ldvh-tab-button-active' : 'ldvh-tab-button-idle'}${activeValue === option ? ' font-semibold' : ''}`}
         >
           {labelForCount(option)}
         </button>

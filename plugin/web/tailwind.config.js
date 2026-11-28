@@ -14,6 +14,7 @@ export default {
           'text-primary': 'rgb(var(--ldvh-text-primary) / <alpha-value>)',
           'text-secondary': 'rgb(var(--ldvh-text-secondary) / <alpha-value>)',
           accent: 'rgb(var(--ldvh-accent) / <alpha-value>)',
+          danger: 'rgb(var(--ldvh-danger) / <alpha-value>)',
         },
       },
     },

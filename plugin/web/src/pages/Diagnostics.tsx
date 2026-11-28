@@ -475,7 +475,7 @@ function CleanupPanel({
             type="button"
             disabled={busy || chosen.length === 0}
             onClick={clean}
-            className="ldvh-tab-button ldvh-tab-button-active disabled:opacity-50"
+            className="ldvh-action-button-danger disabled:opacity-50"
           >
             {t('diagnostics.cleanup.clean')}
           </button>

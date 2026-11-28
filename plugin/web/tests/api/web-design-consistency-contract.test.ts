@@ -439,3 +439,60 @@ test('chip 不得与显式字体族同行出现：一律继承 :root 的无衬�
     `chip 类与显式字体族不得同行出现——该 chip 会脱离全局字体栈，与同行其它 chip 分岔：\n${violations.join('\n')}`,
   );
 });
+
+test('筛选器选中态须同时满足「可读」与「可辨」两条——不能只靠加底色', () => {
+  const styles = read('src/index.css');
+  const palette = read('src/utils/reportFormPalette.ts');
+
+  assert.match(
+    styles,
+    /\.ldvh-tab-button-active\s*\{\s*@apply border-ldvh-accent bg-ldvh-accent\/25 font-semibold text-ldvh-accent;/,
+    '选中态须由实心描边 + 加深底色 + 字重三项共同承载，不能只有一层浅底',
+  );
+  assert.doesNotMatch(
+    styles,
+    /\.ldvh-tab-button-active\s*\{\s*@apply border-ldvh-accent\/40 bg-ldvh-accent\/10/,
+    '旧的弱选中态（边框 40%、底色 10%）已不足以区分选中项，不得回退',
+  );
+  assert.match(palette, /const ACTIVE_BG_MIX = 32;/, '报告筛选选中底色须明显高于未选中（未选中已改为透明）');
+  assert.match(palette, /const BG_MIX = 0;/, '未选中须走透明底，把色差留给选中态');
+  assert.match(palette, /const ACTIVE_BORDER_MIX = 100;/, '选中须实心边框');
+  assert.match(palette, /text: 'rgb\(var\(--ldvh-text-secondary\)\)'/, '未选中须走中性文字，让色相只在选中时出现');
+  assert.match(palette, /activeText: deep/, '选中态须另给深色前景，避免与底色同 token 致同色文字');
+
+  const forms: Array<[string, string, string]> = [
+    ['research', '#059669', '#065f46'],
+    ['summary', '#d97706', '#92400e'],
+    ['audit', '#7c3aed', '#5b21b6'],
+    ['action', '#e11d48', '#9f1239'],
+    ['reference', '#0284c7', '#075985'],
+  ];
+  const parse = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const panel = readToken(styles, 'ldvh-panel', false);
+  const mixOnPanel = (rgb: number[], pct: number) => rgb.map((v, i) => Math.round((v * pct) / 100 + (panel[i] * (100 - pct)) / 100));
+
+  for (const [form, base, deep] of forms) {
+    const activeBg = mixOnPanel(parse(base), 32);
+    const ratio = contrastRatio(parse(deep), activeBg);
+    assert.ok(
+      ratio >= 4.5,
+      `${form} 选中态文字与底色的对比度为 ${ratio.toFixed(2)}:1，低于 12px 正文档位要求的 4.5:1`,
+    );
+    const idleRatio = contrastRatio(parse(deep), panel);
+    assert.ok(idleRatio >= 4.5, `${form} 未选中态对比度 ${idleRatio.toFixed(2)}:1 低于 4.5:1`);
+    assert.ok(
+      contrastRatio(parse(deep), activeBg) >= 4.5,
+      `${form} 选中态须独立达标：加底色会压低可读性，深前景须把它抵回到 4.5:1 以上`,
+    );
+  }
+});
+
+test('动作按钮不得借用 tab-active 表达「危险动作」', () => {
+  const diagnostics = read('src/pages/Diagnostics.tsx');
+  assert.match(
+    diagnostics,
+    /onClick=\{clean\}\s*\n\s*className="ldvh-action-button-danger/,
+    '「执行清理」是动作按钮，须用独立语义类，不能写成 ldvh-tab-button-active（那表达的是「当前选中项」）',
+  );
+  assert.match(read('src/index.css'), /\.ldvh-action-button-danger\s*\{/, '危险动作按钮须有独立样式类');
+});
